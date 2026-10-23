@@ -52,4 +52,7 @@ public class PsiEX {
         }
         return names;
     }
+    public static ResourceLocation loc(String s){
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID,s);
+    }
 }

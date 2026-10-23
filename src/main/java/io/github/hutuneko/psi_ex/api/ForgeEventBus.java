@@ -108,8 +108,8 @@ public final class ForgeEventBus {
     @SubscribeEvent
     public static void onAttach(AttachCapabilitiesEvent<Entity> e){
         if (e.getObject() instanceof Player) {
-            e.addCapability(new ResourceLocation(PsiEX.MOD_ID,"psion"), new PsionProvider());
-            e.addCapability(new ResourceLocation(PsiEX.MOD_ID,"datas"), new PlayerDataProvider());
+            e.addCapability(PsiEX.loc("psion"), new PsionProvider());
+            e.addCapability(PsiEX.loc("datas"), new PlayerDataProvider());
         }
     }
 

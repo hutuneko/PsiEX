@@ -5,7 +5,7 @@ import io.github.hutuneko.psi_ex.item.PsiSpellBook;
 import io.github.hutuneko.psi_ex.system.CuriosUtil;
 import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
-import moffy.ticex.modules.general.TicEXRegistry;
+import moffy.ticex.registry.TicEXItems;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -108,7 +108,7 @@ public class IronsEvent {
     private static class IfTiCEX {
         public static boolean hasMySpecialSpellbook(Player p) {
             boolean hasBullet = CuriosUtil.findFirstByItem(p, PsiEXRegistry.PSI_SPELLBOOK.get()).isPresent();
-            boolean hasCatalyst = CuriosUtil.findFirstByItem(p, TicEXRegistry.CATALYST_IRONS_SPELLBOOK.get()).isPresent();
+            boolean hasCatalyst = CuriosUtil.findFirstByItem(p, TicEXItems.CATALYST_IRONS_SPELLBOOK.get()).isPresent();
             return hasBullet || hasCatalyst;
         }
     }

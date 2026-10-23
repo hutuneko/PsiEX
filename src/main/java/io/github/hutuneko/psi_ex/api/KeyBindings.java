@@ -8,7 +8,6 @@ import org.lwjgl.glfw.GLFW;
 
 public class KeyBindings {
 
-    // キーマッピングの定義（Lazy初期化推奨）
     public static final KeyMapping CAST_KEY = new KeyMapping(
             "key.psi_ex.cast",
             KeyConflictContext.IN_GAME,

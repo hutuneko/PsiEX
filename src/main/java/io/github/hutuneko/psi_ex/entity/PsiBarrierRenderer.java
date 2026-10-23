@@ -16,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 public class PsiBarrierRenderer extends EntityRenderer<PsiBarrierEntity> {
 
     private static final ResourceLocation WHITE =
-            new ResourceLocation(PsiEX.MOD_ID, "textures/misc/white.png"); // 1x1 の白画像
+            PsiEX.loc("textures/misc/white.png"); // 1x1 の白画像
 
     public PsiBarrierRenderer(EntityRendererProvider.Context ctx) {
         super(ctx);

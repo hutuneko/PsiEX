@@ -24,7 +24,7 @@ import java.util.List;
 public class IndexGUI extends AbstractContainerScreen<IndexMenu> {
 
     private static final ResourceLocation GUI_TEXTURE =
-            new ResourceLocation(PsiEX.MOD_ID, "textures/gui/indexgui.png");
+            PsiEX.loc("textures/gui/indexgui.png");
 
     // ===== GUIテクスチャサイズ =====
     private static final int GUI_WIDTH = 191;

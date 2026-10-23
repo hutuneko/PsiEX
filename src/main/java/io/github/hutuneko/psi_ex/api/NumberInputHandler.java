@@ -60,7 +60,6 @@ public class NumberInputHandler {
             sendWheelValue(player);
             return;
         }
-
         
         int number = getNumberFromKey(key);
         if (number == -1) return;

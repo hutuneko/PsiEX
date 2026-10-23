@@ -54,7 +54,7 @@ public class TrickItemAttack extends PieceTrick {
 
         Object raw = getParamValue(context, targetParam);
         if (!(raw instanceof LivingEntity target)) {
-            throw new SpellRuntimeException("有効なターゲットを選択してください");
+            throw new SpellRuntimeException("psi_ex.spellerror.notlivingentity");
         }
         int slot = getParamValue(context, slotParam).intValue();
         if (!context.isInRadius(target)) {
@@ -64,14 +64,14 @@ public class TrickItemAttack extends PieceTrick {
         ItemStack main   = player.getMainHandItem();
         ItemStack slotitem = player.getInventory().getItem(slot);
         if (slotitem.isEmpty()) {
-            throw new SpellRuntimeException("オフハンドに武器を持ってください");
+            throw new SpellRuntimeException("psi_ex.spellerror.noslotitem");
         }
 
         player.setItemSlot(EquipmentSlot.MAINHAND, slotitem);
-
+        player.getInventory().setItem(slot,main);
         player.attack(target);
         player.swing(InteractionHand.MAIN_HAND);
-
+        player.getInventory().setItem(slot,slotitem);
         player.setItemSlot(EquipmentSlot.MAINHAND, main);
 
         return null;

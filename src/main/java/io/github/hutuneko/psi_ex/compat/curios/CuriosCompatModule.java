@@ -48,13 +48,13 @@ import vazkii.psi.common.item.component.ItemCADComponent;
 
 public class CuriosCompatModule implements AddonModule {
     public CuriosCompatModule() {
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "pieceoperator_getspell"), OperatorGetSpell.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_executespell"), TrickExecuteSpell.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_summonbarrier"), TrickSummonBarrier.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_eyesave"), TrickEyeSave.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_geteye"), SelectorGetEye.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_eclair"), TrickEclair.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID,"pieceselector_cad"), SelectorCAD.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("pieceoperator_getspell"), OperatorGetSpell.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_executespell"), TrickExecuteSpell.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_summonbarrier"), TrickSummonBarrier.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_eyesave"), TrickEyeSave.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_geteye"), SelectorGetEye.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_eclair"), TrickEclair.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("pieceselector_cad"), SelectorCAD.class);
 
         PsiEXRegistry.PSI_CURIO_BULLET = PsiEXRegistry.ITEMS.register("extended_cad_socket", () ->
                 new PsiCuriosbullet(new Item.Properties())
@@ -103,7 +103,7 @@ public class CuriosCompatModule implements AddonModule {
                         .sized(0.5f, 0.5f)
                         .clientTrackingRange(32)
                         .updateInterval(1)
-                        .build(new ResourceLocation(PsiEX.MOD_ID, "barrier").toString()));
+                        .build(PsiEX.loc("barrier").toString()));
         PsiEXRegistry.ECLAIREFFECT =
                 PsiEXRegistry.MOB_EFFECTS.register("eclair",() -> new EclairEffect(MobEffectCategory.HARMFUL,0xFF00FF));
         MinecraftForge.EVENT_BUS.addListener(CuriosEvent::onPlayerTickE);
@@ -150,7 +150,7 @@ public class CuriosCompatModule implements AddonModule {
         var bus = MinecraftForge.EVENT_BUS;
         bus.addListener(NumberInputHandler::onKeyInput);
         bus.addListener(NumberInputHandler::onMouseScroll);
-        bus.addListener(NumberInputHandler::onClientTick);
+//        bus.addListener(NumberInputHandler::onClientTick);
 
     }
     @OnlyIn(Dist.CLIENT)

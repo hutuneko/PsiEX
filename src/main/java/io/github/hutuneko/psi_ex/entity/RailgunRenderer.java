@@ -13,6 +13,6 @@ public class RailgunRenderer extends EntityRenderer<Railgun> {
 
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull Railgun pEntity) {
-        return new ResourceLocation(PsiEX.MOD_ID, "textures/misc/white.png");
+        return PsiEX.loc("textures/misc/white.png");
     }
 }

@@ -16,6 +16,6 @@ public class PsiEXLootCategories {
     public static LootCategory CAD;
     public static void init(){
         Predicate<ItemStack> item = stack -> stack.getItem() instanceof ItemCAD || CadBehavior.isCAD(stack);
-        CAD = LootCategory.register(null, new ResourceLocation(PsiEX.MOD_ID,"cad").toString(), item, new EquipmentSlot[]{EquipmentSlot.MAINHAND,EquipmentSlot.OFFHAND});
+        CAD = LootCategory.register(null, PsiEX.loc("cad").toString(), item, new EquipmentSlot[]{EquipmentSlot.MAINHAND,EquipmentSlot.OFFHAND});
     }
 }

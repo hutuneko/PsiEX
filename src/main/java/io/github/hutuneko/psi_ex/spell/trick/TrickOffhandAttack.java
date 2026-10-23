@@ -52,7 +52,7 @@ public class TrickOffhandAttack extends PieceTrick {
 
         Object raw = getParamValue(context, targetParam);
         if (!(raw instanceof LivingEntity target)) {
-            throw new SpellRuntimeException("有効なターゲットを選択してください");
+            throw new SpellRuntimeException("psi_ex.spellerror.notlivingentity");
         }
 
         if (!context.isInRadius(target)) {
@@ -62,12 +62,11 @@ public class TrickOffhandAttack extends PieceTrick {
         ItemStack main   = player.getMainHandItem();
         ItemStack off    = player.getOffhandItem();
         if (off.isEmpty()) {
-            throw new SpellRuntimeException("オフハンドに武器を持ってください");
+            throw new SpellRuntimeException("psi_ex.spellerror.noslotitem");
         }
 
         player.setItemSlot(EquipmentSlot.MAINHAND, off);
         player.setItemSlot(EquipmentSlot.OFFHAND, main);
-
         player.attack(target);
         player.swing(InteractionHand.MAIN_HAND);
 

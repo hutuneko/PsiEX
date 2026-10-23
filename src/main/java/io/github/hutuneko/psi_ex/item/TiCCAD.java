@@ -143,7 +143,7 @@ public class TiCCAD extends ItemCAD implements IModifiableDisplay {
                 }
                 name.append(nthMaterial);
             }
-            dummyStack.setHoverName((name.append(dummyStack.getDisplayName())));
+            dummyStack.setHoverName((name.append(dummyStack.getHoverName())));
 
             return dummyStack;
         }
@@ -159,12 +159,27 @@ public class TiCCAD extends ItemCAD implements IModifiableDisplay {
         TooltipUtil.addInformation(this, stack, level, tooltip, SafeClientAccess.getTooltipKey(), flag);
     }
     @Override
-    public @NotNull ItemStack getRenderTool() {
+    public ItemStack getRenderTool() {
         if (this.toolForRendering == null) {
             this.toolForRendering = ToolBuildHandler.buildToolForRendering(this, this.getToolDefinition());
+
+            ToolStack actualTool = ToolStack.from(new ItemStack(this));
+            if (!actualTool.getMaterials().isEmpty()) {
+                this.toolForRendering.getOrCreateTag()
+                        .putString("psi_ex:shader_material",
+                                actualTool.getMaterials().get(0).getVariant().toString());
+            }
         }
+
+        // デバッグ出力
+        ToolStack ts = ToolStack.from(toolForRendering);
+        System.out.println("getRenderTool: " + toolForRendering);
+        System.out.println("ToolStack: " + ts);
+        System.out.println("Materials: " + ts.getMaterials());
+
         return this.toolForRendering;
     }
+
     @Override
     public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
         return getAttributeModifiers(ToolStack.from(stack), slot);

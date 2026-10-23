@@ -22,7 +22,6 @@ import slimeknights.mantle.registration.object.ItemObject;
 import slimeknights.tconstruct.common.registration.CastItemObject;
 import slimeknights.tconstruct.library.tools.part.ToolPartItem;
 import slimeknights.tconstruct.tools.stats.HeadMaterialStats;
-import vazkii.psi.api.PsiAPI;
 
 import java.util.function.Supplier;
 
@@ -66,14 +65,15 @@ public class TiCCompatModule implements AddonModule {
 
         MinecraftForge.EVENT_BUS.addListener(TiCEvent::onDamage);
         MinecraftForge.EVENT_BUS.addListener(TiCEvent::onLightningStrike);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_ticattack"), TrickTiCAttack.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_ticattack"), TrickTiCAttack.class);
+
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT,() -> this::cevents);
     }
     public CastItemObject castItemObject(String name, Supplier<? extends Item> constructor) {
         ItemObject<Item> cast = new ItemObject<>(PsiEXRegistry.ITEMS.register(name + "_cast", constructor));
         ItemObject<Item> sandCast = new ItemObject<>(PsiEXRegistry.ITEMS.register(name + "_sand_cast", constructor));
         ItemObject<Item> redSandCast = new ItemObject<>(PsiEXRegistry.ITEMS.register(name + "_red_sand_cast", constructor));
-        return new CastItemObject(new ResourceLocation(PsiEX.MOD_ID,name), cast, sandCast, redSandCast);
+        return new CastItemObject(PsiEX.loc(name), cast, sandCast, redSandCast);
     }
     @OnlyIn(Dist.CLIENT)
     private void cevents(){
@@ -85,7 +85,9 @@ public class TiCCompatModule implements AddonModule {
         event.enqueueWork(() -> {
             ItemColors itemColors = Minecraft.getInstance().getItemColors();
             itemColors.register(new TiCCADColorProvider(), TICCAD.get());
-            itemColors.register(new TiCCADColorProvider(), TICGPTCAD.get());
+            if (TICGPTCAD != null) {
+                itemColors.register(new TiCCADColorProvider(), TICGPTCAD.get());
+            }
         });
     }
 }

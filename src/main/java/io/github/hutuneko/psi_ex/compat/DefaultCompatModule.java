@@ -53,29 +53,29 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import vazkii.psi.api.PsiAPI;
 import vazkii.psi.common.item.ItemCAD;
 
 public class DefaultCompatModule implements AddonModule {
     public DefaultCompatModule() {
-//        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "pieceselector_data"), PieceSelector_data.class);
-//        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "copy"), PieceTrick_copy.class);
-//        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "eidos_renewal"), PieceTrick_Eidos_renewal.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "coordinate_eidos_renewal"), TrickCoordinateEidosRenewal.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "pieceselector_itemdata"), SelectorItemData.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_offhandattack"), TrickOffhandAttack.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_oredouble"), TrickOreDouble.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_ejection"), TrickEjection.class);
-//        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_lunastrike"), PieceTrick_LunaStrike.class);
-//        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "pieceoperator_dirchange"), PieceTrick_DirChange.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_seve_number"), TrickSeveNumber.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "pieceoperator_getseve_number"), OperatorGetSeveNumber.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_seve_vector"), TrickSeveVector.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "pieceoperator_getseve_vector3"), OperatorGetSeveVector3.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_poisonousbee"), TrickPoisonousBee.class);
-//        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_compressedair"), PieceTrick_CompressedAir.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID,"piecetrick_selfbigexplosion"), TrickSelfBigExplosion.class);
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID,"piecetrick_railgun"), TrickRailgun.class);
+//        PsiEXAPI.pieceRegister(PsiEX.loc("pieceselector_data"), PieceSelector_data.class);
+//        PsiEXAPI.pieceRegister(PsiEX.loc("copy"), PieceTrick_copy.class);
+//        PsiEXAPI.pieceRegister(PsiEX.loc("eidos_renewal"), PieceTrick_Eidos_renewal.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("coordinate_eidos_renewal"), TrickCoordinateEidosRenewal.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("pieceselector_itemdata"), SelectorItemData.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_offhandattack"), TrickOffhandAttack.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_oredouble"), TrickOreDouble.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_ejection"), TrickEjection.class);
+//        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_lunastrike"), PieceTrick_LunaStrike.class);
+//        PsiEXAPI.pieceRegister(PsiEX.loc("pieceoperator_dirchange"), PieceTrick_DirChange.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_seve_number"), TrickSeveNumber.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("pieceoperator_getseve_number"), OperatorGetSeveNumber.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_seve_vector"), TrickSeveVector.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("pieceoperator_getseve_vector3"), OperatorGetSeveVector3.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_poisonousbee"), TrickPoisonousBee.class);
+//        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_compressedair"), PieceTrick_CompressedAir.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_selfbigexplosion"), TrickSelfBigExplosion.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_railgun"), TrickRailgun.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("trick_itemattack"), TrickItemAttack.class);
 //        PsiEXRegistry.STORAGE = PsiEXRegistry.ITEMS.register("storage", () ->
 //                new ItemStorage(new Item.Properties().stacksTo(1))
 //        );
@@ -127,7 +127,7 @@ public class DefaultCompatModule implements AddonModule {
                         .sized(0.1F, 0.1F)
                         .clientTrackingRange(4)
                         .updateInterval(20)
-                        .build(new ResourceLocation(PsiEX.MOD_ID, "psi_needle_dartentity").toString()));
+                        .build(PsiEX.loc("psi_needle_dartentity").toString()));
         PsiEXRegistry.PSI_COMPRESSIONAIR_ENTITY =
                 PsiEXRegistry.ENTITIES.register("psi_compressionair_entity",
                         () -> EntityType.Builder
@@ -135,7 +135,7 @@ public class DefaultCompatModule implements AddonModule {
                                 .sized(0.25F, 0.25F) // ヒットボックス
                                 .clientTrackingRange(64)
                                 .updateInterval(10)
-                                .build(new ResourceLocation(PsiEX.MOD_ID, "psi_compressionair_entity").toString()));
+                                .build(PsiEX.loc("psi_compressionair_entity").toString()));
         PsiEXRegistry.RAILGUN =
                 PsiEXRegistry.ENTITIES.register("railgun",
                         () -> EntityType.Builder
@@ -143,7 +143,7 @@ public class DefaultCompatModule implements AddonModule {
                                 .sized(0.25F, 0.25F) // ヒットボックス
                                 .clientTrackingRange(64)
                                 .updateInterval(10)
-                                .build(new ResourceLocation(PsiEX.MOD_ID, "railgun").toString()));
+                                .build(PsiEX.loc("railgun").toString()));
         PsiEXRegistry.NBT_ADDING_SERIALIZER =
                 PsiEXRegistry.SERIALIZERS.register("nbt_adding", () -> new SimpleCraftingRecipeSerializer<>(NbtAddRecipe::new));
         PsiEXRegistry.CASTJAMMING =
@@ -186,9 +186,7 @@ public class DefaultCompatModule implements AddonModule {
     }
     @OnlyIn(Dist.CLIENT)
     public void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            MenuScreens.register(PsiEXRegistry.INDEX_MENU.get(), IndexGUI::new);
-        });
+        event.enqueueWork(() -> MenuScreens.register(PsiEXRegistry.INDEX_MENU.get(), IndexGUI::new));
     }
     public void shutdown(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
@@ -200,7 +198,7 @@ public class DefaultCompatModule implements AddonModule {
 
         while (KeyBindings.SHUTDOWN_KEY.consumeClick()) {
 
-            if (AddonAPI.isModuleAvailable(new ResourceLocation(PsiEX.MOD_ID, "curioscompat"))) {
+            if (AddonAPI.isModuleAvailable(PsiEX.loc("curioscompat"))) {
                 var result = CuriosUtil.findFirst(player, s -> s.getItem() instanceof GeneralPurposeTypeCAD);
             }
             ItemStack stack = findCADToToggle(player);
@@ -219,7 +217,7 @@ public class DefaultCompatModule implements AddonModule {
             return mainHand;
         }
 
-        if (AddonAPI.isModuleAvailable(new ResourceLocation(PsiEX.MOD_ID, "curioscompat"))) {
+        if (AddonAPI.isModuleAvailable(PsiEX.loc("curioscompat"))) {
             var result = CuriosUtil.findFirst(player,
                     itemStack -> itemStack.getItem() instanceof GeneralPurposeTypeCAD);
             if (result.isPresent()) {

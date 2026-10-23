@@ -105,7 +105,7 @@ public class PsiEXRegistry {
     public static RegistryObject<Block> PSI_CASTER_BLOCK = null;
 
     public static final ResourceKey<DamageType> PSI_FAKE_DAMAGE = ResourceKey.create(
-            Registries.DAMAGE_TYPE, new ResourceLocation(PsiEX.MOD_ID, "psi_fake_damage")
+            Registries.DAMAGE_TYPE, PsiEX.loc("psi_fake_damage")
     );
 
     public static RegistryObject<RecipeSerializer<NbtAddRecipe>> NBT_ADDING_SERIALIZER = null;

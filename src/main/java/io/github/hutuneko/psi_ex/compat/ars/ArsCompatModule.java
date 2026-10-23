@@ -9,7 +9,7 @@ import vazkii.psi.api.PsiAPI;
 
 public class ArsCompatModule implements AddonModule {
     public ArsCompatModule() {
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_arsscrollcast"), TrickArsScrollCast.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_arsscrollcast"), TrickArsScrollCast.class);
     }
 }
 

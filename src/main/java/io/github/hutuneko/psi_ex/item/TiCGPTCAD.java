@@ -142,7 +142,7 @@ public class TiCGPTCAD extends GeneralPurposeTypeCAD implements IModifiableDispl
                 }
                 name.append(nthMaterial);
             }
-            dummyStack.setHoverName((name.append(dummyStack.getDisplayName())));
+            dummyStack.setHoverName((name.append(dummyStack.getHoverName())));
 
             return dummyStack;
         }

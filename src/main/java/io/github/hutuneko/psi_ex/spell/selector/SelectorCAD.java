@@ -26,7 +26,7 @@ public class SelectorCAD extends PieceSelector {
 
     @Override
     public Object execute(SpellContext context) throws SpellRuntimeException {
-        if (context.caster.level().isClientSide())throw new SpellRuntimeException("psi_ex.spellerror.cad-no-value");
+        if (context.caster.level().isClientSide())return 0;
         Player player = context.caster;
         final double[] i = new double[1];
         player.getCapability(PlayerDataProvider.CAP).ifPresent(data ->

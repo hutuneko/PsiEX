@@ -66,7 +66,7 @@
 
   "item.psi_ex.personal_tuner": "Personal Tuner",
   "block.psi_ex.multipageprogrammer": "Multi-Page Spell Programmer",
-  "block.psi_ex.gptcadsetting": "General-Purpose CAD Tuner",
+  "block.psi_ex.gptcadsettingblock": "General-Purpose CAD Tuner",
   "item.psi_ex.gptcad": "CAD -General Purpose Spell Auxiliary Computer-",
   "item.psi.cad": "CAD -Specialized Spell Auxiliary Computer-",
 

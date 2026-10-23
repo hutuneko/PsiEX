@@ -27,7 +27,7 @@ public record C2SShutdown(boolean isshutdown) {
             ServerPlayer player = ctx.get().getSender();
             if (player != null) {
                 ItemStack stack = player.getMainHandItem();
-                if (!(stack.getItem() instanceof ItemCAD || CadBehavior.isCAD(stack)) && AddonAPI.isModuleAvailable(new ResourceLocation(PsiEX.MOD_ID,"curioscompat"))){
+                if (!(stack.getItem() instanceof ItemCAD || CadBehavior.isCAD(stack)) && AddonAPI.isModuleAvailable(PsiEX.loc("curioscompat"))){
                     var slotResultOptional = CuriosUtil.findFirst(player, itemStack -> itemStack.getItem() instanceof GeneralPurposeTypeCAD);
                     if (slotResultOptional.isPresent()){
                         stack = slotResultOptional.get().stack();

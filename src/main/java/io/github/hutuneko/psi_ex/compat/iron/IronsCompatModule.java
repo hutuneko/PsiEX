@@ -12,7 +12,7 @@ import vazkii.psi.api.PsiAPI;
 
 public class IronsCompatModule implements AddonModule {
     public IronsCompatModule() {
-        PsiEXAPI.pieceRegister(new ResourceLocation(PsiEX.MOD_ID, "piecetrick_castscroll"), TrickCastScroll.class);
+        PsiEXAPI.pieceRegister(PsiEX.loc("piecetrick_castscroll"), TrickCastScroll.class);
         PsiEXRegistry.PSI_SPELLBOOK = PsiEXRegistry.ITEMS.register("psi_spellbook", () -> new PsiSpellBook(12));
         MinecraftForge.EVENT_BUS.addListener(IronsEvent::onSpellDamage);
         MinecraftForge.EVENT_BUS.addListener(IronsEvent::onServerTick);

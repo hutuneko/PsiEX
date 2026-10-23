@@ -29,7 +29,7 @@ public class PsiAPIMixin {
 
         // Curios から検索
         ItemStack curiosCad = ItemStack.EMPTY;
-        if (AddonAPI.isModuleAvailable(new ResourceLocation(PsiEX.MOD_ID, "curioscompat"))) {
+        if (AddonAPI.isModuleAvailable(PsiEX.loc( "curioscompat"))) {
             var result = CuriosUtil.findFirst(player, stack ->
                     stack.getItem() instanceof GeneralPurposeTypeCAD
             );
@@ -80,7 +80,7 @@ public class PsiAPIMixin {
             cir.setReturnValue(-1);
             return;
         }
-        if (AddonAPI.isModuleAvailable(new ResourceLocation(PsiEX.MOD_ID, "curioscompat"))) {
+        if (AddonAPI.isModuleAvailable(PsiEX.loc( "curioscompat"))) {
             var result = CuriosUtil.findFirst(player, stack ->
                     stack.getItem() instanceof GeneralPurposeTypeCAD
             );

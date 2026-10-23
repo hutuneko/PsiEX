@@ -24,7 +24,7 @@ public final class Net {
     public static void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             CHANNEL = NetworkRegistry.newSimpleChannel(
-                    new ResourceLocation(PsiEX.MOD_ID, "main"),
+                    PsiEX.loc( "main"),
                     () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals
             );
 

@@ -66,8 +66,8 @@
 
   "item.psi_ex.personal_tuner": "パーソナルチューナー",
   "block.psi_ex.multipageprogrammer": "マルチページ魔法構築機",
-  "block.psi_ex.gptcadsetting": "汎用型CAD調整器",
-  "block.psi_ex.indexblock": "魔法大全",
+  "block.psi_ex.gptcadsettingblock": "汎用型CAD調整器",
+  "block.psi_ex.index": "魔法大全",
   "item.psi_ex.gptcad": "CAD-汎用型術式補助演算機-",
   "item.psi.cad": "CAD-特化型術式補助演算機-",
 
@@ -83,7 +83,12 @@
   "pattern.psi_ex.tic_cad_assembly": "TiCCAD素体",
   "pattern.psi_ex.tic_cad_battery": "TiCCADバッテリー",
   "pattern.psi_ex.tic_cad_socket": "TiCCADソケット",
-
+  "item.psi_ex.gptcad_assembly_iron": "鉄のGPTCAD素体",
+  "item.psi_ex.gptcad_assembly_gold": "金のGPTCAD素体",
+  "item.psi_ex.gptcad_assembly_psimetal": "サイメタルのGPTCAD素体",
+  "item.psi_ex.gptcad_assembly_ebony": "エボニーサイメタルのGPTCAD素体",
+  "item.psi_ex.gptcad_assembly_ivory": "アイボリーサイメタルのGPTCAD素体",
+  "item.psi_ex.gptcad_assembly_creative": "クリエイティブGPTCAD組立機",
   "item.psi_ex.tic_cad_core_cast": "TiCCADコア金型",
   "item.psi_ex.tic_cad_assembly_cast": "TiCCAD素体金型",
   "item.psi_ex.tic_cad_battery_cast": "TiCCADバッテリー金型",
@@ -153,6 +158,8 @@
   "psi_ex.spellerror.nocurios": "キュリオスから取得できません",
   "psi_ex.spellerror.exclusive_failed": "使用出来ません。",
   "psi_ex.spellerror.cad-no-value": "CADからの入力がありません",
+  "psi_ex.spellerror.noslotitem": "指定されたスロットにアイテムがありません",
+  "psi_ex.spellerror.notlivingentity": "有効なターゲットを選択してください",
 
   "psi_ex.gui.multiprogrammer": "マルチページ",
 
@@ -162,6 +169,9 @@
   "effect.psi_ex.castjamming": "キャストジャミング",
   "effect.psi_ex.eclair": "エクレール",
 
+  "key.psi_ex.cast": "キャスト",
+
   "gui.psi_ex.tic_cad": "TiCCAD",
-  "itemGroup.tab.psi_ex": "PsiEX"
+  "itemGroup.tab.psi_ex": "PsiEX",
+  "key.categories.psi_ex": "PsiEX"
 }
